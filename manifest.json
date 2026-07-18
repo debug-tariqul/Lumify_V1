@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "VerifyAI",
+  "version": "1.0.0",
+  "description": "Fact-check highlighted text against reputable news sources",
+  "permissions": ["activeTab", "scripting", "tabs"],
+  "host_permissions": ["https://api.groq.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VerifyAI"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
