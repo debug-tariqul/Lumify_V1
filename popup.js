@@ -5,6 +5,7 @@ const verdictBadge = document.getElementById('verdictBadge');
 const confidenceEl = document.getElementById('confidence');
 const explanationEl = document.getElementById('explanation');
 const sourceLinkEl = document.getElementById('sourceLink');
+const riskFlagEl = document.getElementById('riskFlag');
 const highlightedTextEl = document.getElementById('highlightedText');
 
 function setStatus(message, type = '') {
@@ -14,6 +15,8 @@ function setStatus(message, type = '') {
 
 function hideVerdict() {
   verdictCard.classList.remove('visible');
+  riskFlagEl.classList.remove('visible', 'low', 'medium', 'high');
+  riskFlagEl.textContent = '';
 }
 
 function getSourceUrl(result, claimText) {
@@ -27,6 +30,31 @@ function getSourceUrl(result, claimText) {
   const query = claimText ? `${sourceName} ${claimText}` : sourceName;
 
   return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+}
+
+function showRiskFlag(result) {
+  const riskFlag = (result.risk_flag || 'NONE').toUpperCase();
+
+  riskFlagEl.classList.remove('visible', 'low', 'medium', 'high');
+  riskFlagEl.textContent = '';
+
+  if (riskFlag === 'NONE') {
+    return;
+  }
+
+  const messages = {
+    LOW: 'Low manipulation risk',
+    MEDIUM: 'Verify independently',
+    HIGH: 'High manipulation risk — do not act on this claim'
+  };
+
+  const message = messages[riskFlag];
+  if (!message) {
+    return;
+  }
+
+  riskFlagEl.textContent = message;
+  riskFlagEl.classList.add('visible', riskFlag.toLowerCase());
 }
 
 function showVerdict(result, selectedText) {
@@ -50,6 +78,8 @@ function showVerdict(result, selectedText) {
     event.preventDefault();
     chrome.tabs.create({ url: sourceUrl });
   };
+
+  showRiskFlag(result);
 
   if (selectedText) {
     highlightedTextEl.hidden = false;
