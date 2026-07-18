@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VerifyAI</title>
+  <title>Lumify</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,8 +14,8 @@
     body {
       width: 380px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #ffffff;
-      color: #1a1a1a;
+      background: #0b1a2b;
+      color: #e2e8f0;
       padding: 20px;
     }
 
@@ -24,12 +24,12 @@
       font-weight: 700;
       letter-spacing: -0.3px;
       margin-bottom: 6px;
-      color: #111827;
+      color: #14b8a6;
     }
 
     .subtitle {
       font-size: 13px;
-      color: #6b7280;
+      color: #94a3b8;
       margin-bottom: 18px;
       line-height: 1.4;
     }
@@ -39,8 +39,8 @@
       padding: 12px 16px;
       font-size: 14px;
       font-weight: 600;
-      color: #ffffff;
-      background: #2563eb;
+      color: #0b1a2b;
+      background: #14b8a6;
       border: none;
       border-radius: 10px;
       cursor: pointer;
@@ -48,7 +48,7 @@
     }
 
     .check-btn:hover:not(:disabled) {
-      background: #1d4ed8;
+      background: #0d9488;
     }
 
     .check-btn:disabled {
@@ -59,18 +59,18 @@
     .status {
       margin-top: 16px;
       font-size: 13px;
-      color: #6b7280;
+      color: #94a3b8;
       text-align: center;
       min-height: 20px;
     }
 
     .status.loading {
-      color: #2563eb;
+      color: #14b8a6;
       font-weight: 500;
     }
 
     .status.error {
-      color: #dc2626;
+      color: #f87171;
     }
 
     .verdict-card {
@@ -78,8 +78,8 @@
       margin-top: 16px;
       padding: 16px;
       border-radius: 12px;
-      border: 1px solid #e5e7eb;
-      background: #f9fafb;
+      border: 1px solid #1e3a5f;
+      background: #12263f;
     }
 
     .verdict-card.visible {
@@ -98,45 +98,45 @@
     }
 
     .verdict-badge.true {
-      background: #dcfce7;
-      color: #166534;
+      background: #134e4a;
+      color: #5eead4;
     }
 
     .verdict-badge.false {
-      background: #fee2e2;
-      color: #991b1b;
+      background: #7f1d1d;
+      color: #fecaca;
     }
 
     .verdict-badge.unverified {
-      background: #fef9c3;
-      color: #854d0e;
+      background: #713f12;
+      color: #fde68a;
     }
 
     .confidence {
       font-size: 28px;
       font-weight: 700;
-      color: #111827;
+      color: #f1f5f9;
       margin-bottom: 8px;
     }
 
     .explanation {
       font-size: 14px;
       line-height: 1.5;
-      color: #374151;
+      color: #cbd5e1;
       margin-bottom: 12px;
     }
 
     .source {
       font-size: 12px;
-      color: #6b7280;
+      color: #94a3b8;
     }
 
     .source strong {
-      color: #374151;
+      color: #cbd5e1;
     }
 
     .source-link {
-      color: #2563eb;
+      color: #14b8a6;
       text-decoration: none;
       font-weight: 500;
     }
@@ -148,25 +148,63 @@
     .highlighted-text {
       margin-top: 14px;
       padding: 10px 12px;
-      background: #f3f4f6;
+      background: #0b1a2b;
       border-radius: 8px;
       font-size: 12px;
-      color: #4b5563;
+      color: #94a3b8;
       line-height: 1.4;
-      border-left: 3px solid #d1d5db;
+      border-left: 3px solid #14b8a6;
     }
 
     .highlighted-text em {
       font-style: normal;
-      color: #111827;
+      color: #e2e8f0;
+    }
+
+    .risk-flag {
+      display: none;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .risk-flag.visible {
+      display: block;
+    }
+
+    .risk-flag.low {
+      background: #713f12;
+      color: #fde68a;
+    }
+
+    .risk-flag.medium {
+      background: #7c2d12;
+      color: #fdba74;
+    }
+
+    .risk-flag.high {
+      background: #7f1d1d;
+      color: #fecaca;
+      font-weight: 700;
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
-  <h1>VerifyAI</h1>
-  <p class="subtitle">Highlight text on any page, then check it against Reuters, AP, and BBC.</p>
+  <h1>Lumify</h1>
+  <p class="subtitle">Verify financial claims before you invest</p>
 
-  <button id="checkBtn" class="check-btn">Check Highlighted Text</button>
+  <button id="checkBtn" class="check-btn">Verify This Claim</button>
 
   <div id="status" class="status"></div>
 
@@ -178,8 +216,11 @@
       <strong>Source:</strong>
       <a id="sourceLink" class="source-link" href="#" target="_blank" rel="noopener noreferrer">Unknown</a>
     </p>
+    <div id="riskFlag" class="risk-flag"></div>
     <div id="highlightedText" class="highlighted-text" hidden></div>
   </div>
+
+  <p class="disclaimer">Not financial advice. Always do your own research.</p>
 
   <script src="popup.js"></script>
 </body>
